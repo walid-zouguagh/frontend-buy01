@@ -2,6 +2,39 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
 
+## Structure
+```bash 
+src/app/
+├── core/
+│   ├── guards/
+│   │   ├── auth.guard.ts
+│   │   └── role.guard.ts
+│   ├── interceptors/
+│   │   └── jwt.interceptor.ts
+│   ├── models/
+│   │   ├── user.model.ts
+│   │   ├── product.model.ts
+│   │   └── media.model.ts
+│   └── services/
+│       ├── auth.service.ts
+│       ├── product.service.ts
+│       └── media.service.ts
+├── features/
+│   ├── auth/
+│   │   ├── login/login.component.ts
+│   │   └── register/register.component.ts
+│   ├── products/
+│   │   └── product-list/product-list.component.ts
+│   └── seller/
+│       ├── dashboard/seller-dashboard.component.ts
+│       └── media-manager/media-manager.component.ts
+├── shared/
+│   └── navbar/navbar.component.ts
+├── app.config.ts
+├── app.routes.ts
+└── app.component.ts
+```
+
 ## Development server
 
 To start a local development server, run:
