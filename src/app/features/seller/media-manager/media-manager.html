@@ -1,1 +1,47 @@
-<p>media-manager works!</p>
+<div class="media-manager-container">
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">Seller Media Center</h2>
+    <p class="text-muted">Upload and manage standalone image assets for your catalog.</p>
+  </div>
+
+  <!-- Upload Card -->
+  <div class="card upload-card p-4 shadow-sm mb-4">
+    <h5 class="fw-semibold mb-2">Upload New Media Asset</h5>
+    <p class="text-muted small mb-3">
+      Allowed format: <code class="bg-light px-1 rounded">image/*</code> | Maximum Size: <code class="bg-light px-1 rounded">2 MB</code>
+    </p>
+
+    <div class="input-group">
+      <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+      <button class="btn btn-primary px-4" [disabled]="!selectedFile || uploading" (click)="upload()">
+        {{ uploading ? 'Uploading...' : 'Upload Asset' }}
+      </button>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger mt-3 mb-0 py-2 fs-6">{{ error }}</div>
+  </div>
+
+  <!-- Media Gallery -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Uploaded Assets</h4>
+    <span class="badge bg-secondary" *ngIf="uploadedMedia.length > 0">{{ uploadedMedia.length }} Items</span>
+  </div>
+
+  <div *ngIf="uploadedMedia.length === 0" class="alert alert-light border text-center py-4 text-muted">
+    No media assets uploaded in this session yet. Use the control above to upload images.
+  </div>
+
+  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3" *ngIf="uploadedMedia.length > 0">
+    <div class="col" *ngFor="let item of uploadedMedia">
+      <div class="card media-card h-100 shadow-sm border-0">
+        <div class="media-preview-wrapper">
+          <img [src]="item.url" class="card-img-top media-image" [alt]="item.filename">
+        </div>
+        <div class="card-body p-2">
+          <p class="card-text small text-truncate mb-1 fw-semibold" [title]="item.filename">{{ item.filename }}</p>
+          <small class="text-muted">{{ (item.size / 1024) | number:'1.0-0' }} KB</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

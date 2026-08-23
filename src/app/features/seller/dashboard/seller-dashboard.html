@@ -1,1 +1,101 @@
-<p>seller-dashboard works!</p>
+<div class="seller-dashboard-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Seller Catalog Management</h2>
+      <p class="text-muted mb-0">Create, edit, and attach media assets to your products.</p>
+    </div>
+    <button class="btn btn-primary" (click)="openForm()" *ngIf="!showForm">
+      + Add New Product
+    </button>
+  </div>
+
+  <div *ngIf="statusMessage" class="alert alert-info alert-dismissible fade show">
+    {{ statusMessage }}
+    <button type="button" class="btn-close" (click)="statusMessage = ''"></button>
+  </div>
+
+  <!-- Product Form Section -->
+  <div *ngIf="showForm" class="card form-card mb-4 shadow">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <h5 class="m-0">{{ editingId ? 'Edit Product' : 'Create New Product' }}</h5>
+      <button type="button" class="btn-close btn-close-white" (click)="closeForm()"></button>
+    </div>
+    <div class="card-body p-4">
+      <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Title</label>
+            <input type="text" class="form-control" formControlName="title" placeholder="Product name">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Price (\$)</label>
+            <input type="number" step="0.01" class="form-control" formControlName="price">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea class="form-control" rows="3" formControlName="description" placeholder="Product details..."></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Attach Product Images</label>
+          <input type="file" class="form-control" accept="image/*" (change)="uploadImage($event)">
+          <div class="form-text">Accepted format: <code>image/*</code> | Maximum Size: <code>2 MB</code></div>
+          <div *ngIf="uploading" class="text-info mt-1">Uploading image...</div>
+        </div>
+
+        <!-- Attached Image Thumbnails -->
+        <div class="media-preview-grid d-flex flex-wrap gap-2 mb-4" *ngIf="attachedImages.length > 0">
+          <div *ngFor="let img of attachedImages; let i = index" class="thumb-wrapper">
+            <img [src]="img" class="rounded border thumb-image" alt="Uploaded Preview">
+            <button type="button" class="btn btn-danger btn-sm remove-thumb-btn" (click)="removeImage(i)">×</button>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success px-4" [disabled]="productForm.invalid || uploading">
+            {{ editingId ? 'Update Product' : 'Save Product' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="closeForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Products List Table -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 80px;">Thumbnail</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th style="width: 160px;" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of products">
+              <td>
+                <img [src]="p.imageUrls[0] || 'https://via.placeholder.com/50'" class="rounded border table-thumb" [alt]="p.title">
+              </td>
+              <td class="fw-semibold">{{ p.title }}</td>
+              <td class="text-muted text-truncate" style="max-width: 300px;">{{ p.description }}</td>
+              <td class="fw-bold text-success">\${{ p.price | number:'1.2-2' }}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-secondary me-2" (click)="editProduct(p)">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteProduct(p.id!)">Delete</button>
+              </td>
+            </tr>
+            <tr *ngIf="products.length === 0">
+              <td colspan="5" class="text-center py-4 text-muted">No products created yet. Click "+ Add New Product" above to create one.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
