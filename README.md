@@ -1,8 +1,72 @@
-# Frontend
+# Buy01 - Web Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
+The **Buy01 Web Frontend** is a single-page application (SPA) built with Angular that interfaces with the **Buy01** microservices ecosystem (User Service, Media Service, Product Service). It provides users with intuitive browsing, secure authentication, user profile management, and image upload capabilities.
 
-## Structure
+---
+
+## Technical Stack
+
+* **Framework:** Angular 17+ (TypeScript)
+* **Styling:** CSS
+* **State & Reactive Data:** RxJS, Signals
+* **HTTP Client:** Angular HttpClient with Interceptors
+* **Routing:** Angular Router with Guard-based Route Protection
+* **Build Tool:** Angular CLI / Vite
+
+---
+
+## Features
+
+* **JWT Authentication:** Stateful user authentication with automatic token storage (LocalStorage) and request interceptors.
+* **Media Integration:** Seamless media uploads directly targeting the Cloudinary-backed Media Service.
+* **Reactive Forms:** Strictly-typed Angular forms with custom client-side validation logic.
+* **Route Guards:** Auth Guard protection for private user dashboards and administrative routes.
+* **Responsive Layout:** Mobile-first user experience designed across screen resolutions.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+* **Node.js:** `v18.x` or `v20.x`
+* **npm:** `v9.x` or later
+* **Angular CLI:** Installed globally (`npm install -g @angular/cli`)
+
+---
+
+## Installation & Setup
+
+1. **Clone the repository and navigate into the directory:**
+   ```bash
+   cd buy01-frontend
+   ```
+2. **Install project dependencies:**
+   ```bash
+   npm install
+   ```
+3. **Configure Environment Variables:**
+    Update or create environment files inside src/environments/:
+    src/environments/environment.ts (Development):
+
+    ```bash
+   export const environment = {
+        production: false,
+        apiUrls: {
+            media: 'http://localhost:8082/api/v1/media',
+            user: 'http://localhost:8081/api/v1/users',
+            gateway: 'http://localhost:8080/api/v1'
+        }
+    };
+   ```
+
+## Development Server
+* Run the local development server:
+    ```bash
+    ng serve
+    ```
+    Navigate to http://localhost:4200/. The application will automatically reload if you change any of the source files.
+## Project Structure
 ```bash 
 src/app/
 ├── core/
@@ -35,58 +99,17 @@ src/app/
 └── app.component.ts
 ```
 
-## Development server
+## API Interceptor & Headers
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+All outgoing HTTP requests automatically append authentication headers via JwtInterceptor:
 
 ```bash
-ng generate component component-name
+    // Sends JWT bearer token and X-User-Id header automatically
+    req = req.clone({
+        setHeaders: {
+            Authorization: `Bearer ${token}`,
+            'X-User-Id': currentUserId
+        }
+    });
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
